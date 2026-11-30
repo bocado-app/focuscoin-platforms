@@ -18,6 +18,22 @@ jobs:
           java-version: 17
       - name: Build Windows app image
         run: .\gradlew.bat :desktopApp:createDistributable
+      - name: Show Windows packaging diagnostics
+        if: failure()
+        shell: pwsh
+        run: |
+          $logDir = Join-Path $env:GITHUB_WORKSPACE "desktopApp/build/compose/logs/createDistributable"
+          if (Test-Path $logDir) {
+            Get-ChildItem $logDir -File | ForEach-Object {
+              Write-Host "--- $($_.Name) ---"
+              Get-Content $_.FullName
+            }
+          }
+          $argsFile = Join-Path $env:GITHUB_WORKSPACE "desktopApp/build/compose/tmp/createDistributable.args.txt"
+          if (Test-Path $argsFile) {
+            Write-Host "--- jpackage arguments ---"
+            Get-Content $argsFile
+          }
       - name: Zip Windows app
         shell: pwsh
         run: |
