@@ -19,7 +19,7 @@ compose.desktop {
             targetFormats(org.jetbrains.compose.desktop.application.dsl.TargetFormat.AppImage)
             packageName = "FocusCoin"
             packageVersion = "1.0.0"
-            description = "공부 시간을 코인으로 바꾸는 FocusCoin"
+            description = "FocusCoin study timer"
             vendor = "FocusCoin"
         }
     }
