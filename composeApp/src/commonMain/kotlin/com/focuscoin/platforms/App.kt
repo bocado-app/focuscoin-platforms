@@ -42,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
+import kotlin.time.Clock
 
 private val Purple = Color(0xFF6650A4)
 private val Gold = Color(0xFFF2B84B)
@@ -51,7 +52,7 @@ private val Muted = Color(0xFF756F7D)
 private enum class Page(val label: String) { HOME("홈"), LOCK("잠금 앱"), REPORT("리포트"), SETTINGS("설정") }
 private enum class TimerStatus { IDLE, RUNNING, PAUSED }
 
-private fun nowMillis() = PlatformStore.nowMillis()
+private fun nowMillis() = Clock.System.now().toEpochMilliseconds()
 private fun todayKey() = PlatformStore.todayKey()
 private fun fmt(seconds: Int): String {
     val safe = seconds.coerceAtLeast(0)

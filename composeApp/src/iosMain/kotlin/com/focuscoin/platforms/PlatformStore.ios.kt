@@ -1,7 +1,6 @@
 package com.focuscoin.platforms
 
 import platform.Foundation.NSNumber
-import platform.Foundation.NSDate
 import platform.Foundation.NSDateFormatter
 import platform.Foundation.NSUserDefaults
 
@@ -12,8 +11,7 @@ actual object ForegroundProcess {
 actual object PlatformStore {
     private val defaults = NSUserDefaults.standardUserDefaults
     actual fun isIos(): Boolean = true
-    actual fun nowMillis(): Long = (NSDate().timeIntervalSince1970 * 1000.0).toLong()
-    actual fun todayKey(): String = NSDateFormatter().apply { dateFormat = "yyyy-MM-dd" }.stringFromDate(NSDate())
+    actual fun todayKey(): String = NSDateFormatter().apply { dateFormat = "yyyy-MM-dd" }.stringFromDate(platform.Foundation.NSDate())
     actual fun readLong(key: String, fallback: Long): Long =
         (defaults.objectForKey(key) as? NSNumber)?.longLongValue ?: fallback
 
